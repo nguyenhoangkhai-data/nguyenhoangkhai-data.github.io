@@ -418,7 +418,7 @@
               <p class="context">Online fashion store, May 2024</p>
               <p class="desc">A Power BI dashboard that shows whether 175 ad campaigns actually made a profit, and where the budget should be cut or increased.</p>
               <ul class="stats">
-                <li><strong>0.78</strong>ROAS vs break-even</li>
+                <li><strong>7.67</strong>ROAS vs 9.80 needed to break even</li>
                 <li><strong>31.3%</strong>of ad spend on products sold below cost</li>
               </ul>
               <ul class="tags"><li>Power BI</li><li>DAX</li><li>Power Query</li><li>Design Thinking</li></ul>
@@ -526,7 +526,7 @@
 
           <!-- VietDist -->
           <article class="card" data-cat="python">
-            <button class="thumb" data-open="m-vietdist" aria-label="View details: VietDist Sales Data Pipeline">
+            <button class="thumb" data-open="m-vietdist" aria-label="View details: VietDist Sales &amp; Distribution Analytics">
               <div class="cover cover-vietdist">
                 <div>
                   <p class="cover-title">From scattered files to one source of truth</p>
@@ -538,14 +538,14 @@
               </div>
             </button>
             <div class="card-body">
-              <h3>VietDist Sales Data Pipeline</h3>
-              <p class="context">Sales and distribution company</p>
-              <p class="desc">A pipeline that loads sales files from Google Drive into PostgreSQL, cleans them in layers and builds a star schema for Power BI.</p>
+              <h3>VietDist Sales &amp; Distribution Analytics</h3>
+              <p class="context">FMCG distributor, 2024</p>
+              <p class="desc">A PostgreSQL data warehouse and a 9-page Power BI dashboard that explain why 2024 reached only half of the sales plan.</p>
               <ul class="stats">
-                <li><strong>119,101</strong>sales lines profiled in the main source</li>
-                <li><strong>3</strong>data layers: Bronze, Silver, Gold</li>
+                <li><strong>49.5%</strong>of the direct sales plan achieved</li>
+                <li><strong>34.4%</strong>on-time fill rate for distributors</li>
               </ul>
-              <ul class="tags"><li>Python</li><li>PostgreSQL</li><li>Power BI</li><li class="status">In progress</li></ul>
+              <ul class="tags"><li>Python</li><li>PostgreSQL</li><li>Power BI</li><li>SCD Type 2</li></ul>
               <div class="actions">
                 <button class="btn btn-dark" data-open="m-vietdist">View details</button>
                 <a class="btn btn-light" href="https://github.com/nguyenhoangkhai-data/Project_VietDisst" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>GitHub</a>
@@ -561,7 +561,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Research</h2>
-          <p>A survey study that uses statistics to explain what drives customer satisfaction.</p>
+          <p>A research project from my university studies, done in a team of four.</p>
         </div>
 
         <article class="card research-card">
@@ -844,19 +844,28 @@
 
   <dialog class="modal" id="m-vietdist" aria-labelledby="t-vietdist">
     <div class="modal-head">
-      <h3 id="t-vietdist">VietDist Sales Data Pipeline</h3>
-      <p>Sales and distribution | Python, PostgreSQL, Power BI | In progress</p>
+      <h3 id="t-vietdist">VietDist Sales &amp; Distribution Analytics</h3>
+      <p>FMCG distributor | 2024 | Python, PostgreSQL, Power BI</p>
       <button class="close" data-close aria-label="Close"><svg width="18" height="18"><use href="#i-close"/></svg></button>
     </div>
     <div class="modal-content">
       <h4>The question</h4>
-      <p>Sales, targets, returns and staff data were spread across separate files on Google Drive. How can they become one reliable source for sales reporting?</p>
+      <p>Sales, targets, HR and promotion data were spread across 10 files on Google Drive. Why did 2024 reach only half of the plan, and what should change before setting the 2025 plan?</p>
       <h4>What I did</h4>
       <ul>
         <li>Built Python loaders that read the source files from Google Drive and load them into PostgreSQL.</li>
         <li>Organized the database in three layers: raw data (Bronze), cleaned data (Silver) and a star schema (Gold).</li>
         <li>Modeled fact tables for sales, returns and targets, plus marts for sales vs target and distributor performance.</li>
         <li>Tracked employee history with SCD Type 2 and kept every version of the sales target plan.</li>
+        <li>Designed a 9-page Power BI dashboard whose page titles state the conclusion and update with the filters.</li>
+      </ul>
+      <h4>Key findings</h4>
+      <ul>
+        <li>Direct sales reached 138.72 of the VND 280 bn plan (49.5%), and every month stayed at 47–51%.</li>
+        <li>The South made up 64% of the shortfall. A sales rep in the Central region serves almost four times as many customers as one in the South, while targets per rep differ only about 1.3 times.</li>
+        <li>Distributors received 84.8% of the ordered quantity, but only 40.6% of order lines arrived within the 2-day promise, so the on-time fill rate was just 34.4%.</li>
+        <li>VND 7.74 bn of promotions showed no clear sales uplift (median −5.1% in direct sales).</li>
+        <li>Recommended splitting 2025 targets by customer portfolio, reviewing the 2-day delivery promise and testing promotions with a control group.</li>
       </ul>
       <h4>Data quality work</h4>
       <ul>
@@ -864,7 +873,7 @@
         <li>Documented data issues, assumptions and a data dictionary so every cleaning decision can be traced.</li>
       </ul>
       <div class="modal-links">
-        <a class="btn btn-dark" href="https://github.com/nguyenhoangkhai-data/Project_VietDisst/tree/main/02_sql_analytics" target="_blank" rel="noopener"><svg><use href="#i-chart"/></svg>View SQL Models</a>
+        <a class="btn btn-dark" href="https://github.com/nguyenhoangkhai-data/Project_VietDisst#readme" target="_blank" rel="noopener"><svg><use href="#i-chart"/></svg>View Project</a>
         <a class="btn btn-light" href="https://github.com/nguyenhoangkhai-data/Project_VietDisst/tree/main/docs" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg>Documentation</a>
       </div>
     </div>
