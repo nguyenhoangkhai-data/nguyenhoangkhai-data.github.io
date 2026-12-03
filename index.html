@@ -162,6 +162,14 @@
     .layers { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; font-weight: 600; }
     .layers span { padding: 6px 10px; border-radius: 6px; background: rgba(255,255,255,.1); }
     .layers .b { background: #8A5A2E; } .layers .s { background: #7D8894; } .layers .g { background: #B78A12; } .layers .p { background: #E0B23A; color: #2A2310; }
+    .cover-research { background: linear-gradient(135deg, #1A1530, #2B2350 60%, #3A2F66); }
+    .beta { display: grid; gap: 7px; }
+    .beta div { display: grid; grid-template-columns: 92px 1fr 44px; align-items: center; gap: 8px; font-size: 11.5px; color: rgba(255,255,255,.8); }
+    .beta i { display: block; height: 10px; border-radius: 3px; background: #9C8CE0; }
+    .beta i.neg { background: #E07A6B; }
+    .beta i.ns { background: rgba(255,255,255,.22); }
+    .research-card { flex-direction: row; }
+    .research-card .thumb { flex: 0 0 44%; aspect-ratio: auto; min-height: 300px; border-bottom: 0; border-right: 1px solid var(--line); }
     .layers em { font-style: normal; color: rgba(255,255,255,.45); }
 
     .card-body { padding: 24px 24px 26px; display: flex; flex-direction: column; flex: 1; }
@@ -273,6 +281,8 @@
       .skill:nth-child(n+3) { border-top: 1px solid var(--line); }
     }
     @media (max-width: 860px) {
+      .research-card { flex-direction: column; }
+      .research-card .thumb { flex: none; aspect-ratio: 16 / 10; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
       .about, .contact { grid-template-columns: 1fr; gap: 40px; }
     }
     @media (max-width: 640px) {
@@ -343,6 +353,7 @@
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#research">Research</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -540,6 +551,47 @@
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ RESEARCH ============ -->
+    <section class="section" id="research">
+      <div class="container">
+        <div class="section-head">
+          <h2>Research</h2>
+          <p>A survey study that uses statistics to explain what drives customer satisfaction.</p>
+        </div>
+
+        <article class="card research-card">
+          <button class="thumb" data-open="m-research" aria-label="View details: Student Satisfaction with Techcombank's AI Chatbot">
+            <div class="cover cover-research">
+                <div>
+                  <p class="cover-title">What makes students satisfied with a bank chatbot?</p>
+                  <p class="cover-sub">Effect on satisfaction (standardized β), n = 238</p>
+                </div>
+                <div class="beta">
+                  <div><span>Media appeal</span><i style="width:100%"></i><span>0.53</span></div>
+                  <div><span>Information</span><i style="width:51%"></i><span>0.27</span></div>
+                  <div><span>Privacy risk</span><i class="neg" style="width:41%"></i><span>−0.22</span></div>
+                  <div><span>Social presence</span><i class="ns" style="width:18%"></i><span>n.s.</span></div>
+                </div>
+              </div>
+          </button>
+          <div class="card-body">
+            <h3>Student Satisfaction with Techcombank's AI Chatbot</h3>
+            <p class="context">Group research, 238 university students in Vietnam</p>
+            <p class="desc">A survey built on Uses &amp; Gratifications theory that tests which of four factors make students satisfied with a bank's AI chatbot.</p>
+            <ul class="stats">
+              <li><strong>49.6%</strong>of satisfaction explained by the model (R²)</li>
+              <li><strong>3 of 4</strong>hypotheses supported</li>
+            </ul>
+            <ul class="tags"><li>SPSS</li><li>Excel</li><li>EFA</li><li>Multiple Regression</li></ul>
+            <div class="actions">
+              <button class="btn btn-dark" data-open="m-research">View details</button>
+              <a class="btn btn-light" href="https://github.com/nguyenhoangkhai-data/Student-Satisfaction-with-Techcombank-s-AI-Chatbot" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>GitHub</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -815,14 +867,43 @@
     </div>
   </dialog>
 
+  <dialog class="modal" id="m-research" aria-labelledby="t-research">
+    <div class="modal-head">
+      <h3 id="t-research">Student Satisfaction with Techcombank's AI Chatbot</h3>
+      <p>Survey research | 238 students | SPSS</p>
+      <button class="close" data-close aria-label="Close"><svg width="18" height="18"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-content">
+      <h4>The question</h4>
+      <p>Banks use AI chatbots more and more, but there is little evidence on how satisfied young Vietnamese users are with them. Which factors make students satisfied with Techcombank's chatbot, and how strongly?</p>
+      <h4>What I did</h4>
+      <ul>
+        <li>Surveyed students on Google Forms with 18 five-point Likert items, then cleaned 260 responses down to 238 valid ones.</li>
+        <li>Checked each scale with Cronbach's α (0.79 to 0.91) and confirmed the five-factor structure with EFA (KMO = 0.863).</li>
+        <li>Tested four hypotheses with multiple regression in SPSS, with no sign of multicollinearity (VIF &lt; 2).</li>
+      </ul>
+      <h4>Key findings</h4>
+      <ul>
+        <li>The model explains 49.6% of the variation in satisfaction (R² = 0.496).</li>
+        <li>Media appeal (speed, convenience, time saved) matters most (β = 0.53), almost twice as much as information quality (β = 0.27).</li>
+        <li>Privacy risk lowers satisfaction (β = −0.22). Social presence had no significant effect at the 5% level.</li>
+        <li>Recommended faster, smoother conversation flows and clearer privacy messages in the chat.</li>
+      </ul>
+      <div class="modal-links">
+        <a class="btn btn-dark" href="https://github.com/nguyenhoangkhai-data/Student-Satisfaction-with-Techcombank-s-AI-Chatbot/blob/main/README.md" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg>Read Summary</a>
+        <a class="btn btn-light" href="https://github.com/nguyenhoangkhai-data/Student-Satisfaction-with-Techcombank-s-AI-Chatbot" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>GitHub</a>
+      </div>
+    </div>
+  </dialog>
+
   <script>
     /* =========================================================
        Personal links: fill these in. Empty values are hidden.
        ========================================================= */
     const PROFILE = {
-      email:    "",   // e.g. "khai.nguyen@gmail.com"
+      email:    "khaihoang09052@gmail.com",   // e.g. "khai.nguyen@gmail.com"
       linkedin: "",   // e.g. "https://www.linkedin.com/in/your-name"
-      cv:       "",   // e.g. a Google Drive link set to "Anyone with the link"
+      cv:       "CV_NguyenHoangKhai.pdf",   // e.g. a Google Drive link set to "Anyone with the link"
       formspree: ""   // optional, e.g. "https://formspree.io/f/abcdwxyz"
     };
 
@@ -843,7 +924,7 @@
 
     // Project filter
     const filters = document.querySelectorAll(".filter");
-    const cards = document.querySelectorAll(".card");
+    const cards = document.querySelectorAll("#projects .card");
     filters.forEach(btn => btn.addEventListener("click", () => {
       filters.forEach(b => b.setAttribute("aria-pressed", b === btn));
       const f = btn.dataset.filter;
