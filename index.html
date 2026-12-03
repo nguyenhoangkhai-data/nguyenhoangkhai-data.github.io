@@ -225,17 +225,19 @@
 
     /* ---------- Skills ---------- */
     .skills { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--white); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
-    .skill { padding: 34px 30px 30px; }
+    .skill { padding: 34px 26px 30px; }
     .skill + .skill { border-left: 1px solid var(--line); }
     .skill-icon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--brass-soft); color: var(--brass); margin-bottom: 18px; }
     .skill-icon svg { width: 23px; height: 23px; }
-    .skill h3 { font-family: var(--serif); font-size: 22px; line-height: 1.25; margin: 0 0 16px; }
+    .skill h3 { font-family: var(--serif); font-size: 20px; line-height: 1.25; margin: 0 0 16px; }
     .skill ul { list-style: none; margin: 0; padding: 0; }
     .skill li { padding: 9px 0 9px 18px; border-bottom: 1px solid #EEF1F4; position: relative; font-size: 15px; }
     .skill li:last-child { border-bottom: 0; }
     .skill li::before { content: ""; position: absolute; left: 0; top: 18px; width: 6px; height: 6px; border-right: 1.5px solid var(--brass); border-bottom: 1.5px solid var(--brass); transform: rotate(-45deg); }
     .skill li small { display: block; color: var(--muted); font-size: 13px; }
+    .nowrap { white-space: nowrap; }
     .learning { text-align: center; color: var(--muted); margin: 26px 0 0; font-size: 15px; }
+    .learning-2 { margin-top: 8px; }
     .learning b { color: var(--ink); font-weight: 600; }
 
     /* ---------- Contact ---------- */
@@ -616,16 +618,16 @@
             <h3>Data Analysis</h3>
             <ul>
               <li>SQL<small>BigQuery, PostgreSQL, DuckDB</small></li>
-              <li>Python<small>pandas, Jupyter</small></li>
+              <li>Python + Jupyter Notebook</li>
               <li>Excel</li>
               <li>Descriptive &amp; Inferential Statistics</li>
             </ul>
           </div>
           <div class="skill">
             <div class="skill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></div>
-            <h3>Data Modeling &amp; ETL</h3>
+            <h3>Data Modeling <span class="nowrap">&amp; ELT</span></h3>
             <ul>
-              <li>Power Query (M)</li>
+              <li>Power Query</li>
               <li>Star Schema Design</li>
               <li>Bronze, Silver, Gold Layers</li>
               <li>SCD Type 2</li>
@@ -643,7 +645,8 @@
             </ul>
           </div>
         </div>
-        <p class="learning"><b>Also working with:</b> Git &amp; GitHub, VS Code, Google Colab, Design Thinking, clear project documentation</p>
+        <p class="learning"><b>AI tools:</b> Claude as a coding and documentation assistant, AI Agent with Claude (course)</p>
+        <p class="learning learning-2"><b>Also working with:</b> Git &amp; GitHub, VS Code, Google Colab, Design Thinking, clear project documentation</p>
       </div>
     </section>
 
