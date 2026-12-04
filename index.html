@@ -170,6 +170,21 @@
     .beta i.ns { background: rgba(255,255,255,.22); }
     .research-card { flex-direction: row; }
     .research-card .thumb { flex: 0 0 44%; aspect-ratio: auto; min-height: 300px; border-bottom: 0; border-right: 1px solid var(--line); }
+    .cover-ecom { background: linear-gradient(135deg, #2A1712, #4A2619 55%, #6B3522); position: relative; }
+    .cover-ecom .cart { position: absolute; top: 22px; right: 22px; width: 40px; height: 40px; color: #F2B46B; opacity: .9; }
+    .cover-ecom .cover-title, .cover-bike .cover-title { max-width: 78%; }
+    .funnel { display: grid; gap: 5px; }
+    .funnel div { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 8px; font-size: 11.5px; color: rgba(255,255,255,.8); }
+    .funnel i { display: block; height: 12px; border-radius: 3px; background: rgba(242,180,107,.35); margin: 0 auto; }
+    .funnel div:nth-child(3) i { background: #F2B46B; }
+    .funnel div:nth-child(3) span { color: #fff; font-weight: 600; }
+    .cover-bike { background: linear-gradient(135deg, #0E1F2E, #163449 55%, #1F4A66); position: relative; }
+    .cover-bike .bike { position: absolute; top: 24px; right: 20px; width: 66px; height: 42px; color: #7CC4E8; }
+    .share { display: grid; gap: 6px; font-size: 11.5px; color: rgba(255,255,255,.8); }
+    .share .bar { display: flex; height: 14px; border-radius: 4px; overflow: hidden; }
+    .share .bar b { background: #7CC4E8; } .share .bar em { background: rgba(255,255,255,.2); }
+    .share .legend { display: flex; justify-content: space-between; }
+    .share .legend strong { color: #fff; }
     .layers em { font-style: normal; color: rgba(255,255,255,.45); }
 
     .card-body { padding: 24px 24px 26px; display: flex; flex-direction: column; flex: 1; }
@@ -515,8 +530,20 @@
 
           <!-- E-commerce -->
           <article class="card" data-cat="sql">
-            <button class="thumb banner" data-open="m-ecom" aria-label="View details: E-commerce Analysis with SQL">
-              <img loading="lazy" src="https://raw.githubusercontent.com/nguyenhoangkhai-data/E-commerce_Analysis/main/docs/images/banner.png" alt="E-commerce Analysis with SQL project banner">
+            <button class="thumb" data-open="m-ecom" aria-label="View details: E-commerce Analysis with SQL">
+              <div class="cover cover-ecom">
+                <svg class="cart" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3.5h2.6l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1l1.7-6.8H6.2"/><circle cx="9.5" cy="19.6" r="1.4"/><circle cx="17" cy="19.6" r="1.4"/></g></svg>
+                <div>
+                  <p class="cover-title">Where do online shoppers drop off?</p>
+                  <p class="cover-sub">Purchase funnel, SQL on BigQuery</p>
+                </div>
+                <div class="funnel">
+                  <div><span>Sessions</span><i style="width:100%"></i></div>
+                  <div><span>Product views</span><i style="width:74%"></i></div>
+                  <div><span>Add to cart</span><i style="width:30%"></i></div>
+                  <div><span>Purchase</span><i style="width:12%"></i></div>
+                </div>
+              </div>
             </button>
             <div class="card-body">
               <h3>E-commerce Analysis with SQL</h3>
@@ -536,8 +563,19 @@
 
           <!-- Bicycle -->
           <article class="card" data-cat="sql">
-            <button class="thumb banner" data-open="m-bike" aria-label="View details: Bicycle Manufacturer Analysis">
-              <img loading="lazy" src="https://raw.githubusercontent.com/nguyenhoangkhai-data/Bicycle_Manufacturer_Analysis/main/docs/images/banner.png" alt="Bicycle Manufacturer Analysis with SQL project banner">
+            <button class="thumb" data-open="m-bike" aria-label="View details: Bicycle Manufacturer Analysis">
+              <div class="cover cover-bike">
+                <svg class="bike" viewBox="0 0 120 76" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="26" cy="52" r="20"/><circle cx="94" cy="52" r="20"/><path d="M26 52 48 22h34L94 52M48 22l14 30h-36M82 22 62 52M44 14h12M78 22l-3-10h10"/></g></svg>
+                <div>
+                  <p class="cover-title">What drives a bike maker's sales?</p>
+                  <p class="cover-sub">Adventure Works Cycles, SQL on BigQuery</p>
+                </div>
+                <div class="share">
+                  <span>Revenue, last 12 months</span>
+                  <div class="bar"><b style="width:85%"></b><em style="width:15%"></em></div>
+                  <div class="legend"><span><strong>85%</strong> Mountain, Road, Touring bikes</span><span>Other</span></div>
+                </div>
+              </div>
             </button>
             <div class="card-body">
               <h3>Bicycle Manufacturer Analysis</h3>
@@ -794,7 +832,6 @@
       <p>Google Merchandise Store | Aug 2016 to Aug 2017 | BigQuery</p>
       <button class="close" data-close aria-label="Close"><svg width="18" height="18"><use href="#i-close"/></svg></button>
     </div>
-    <div class="modal-img banner"><img loading="lazy" src="https://raw.githubusercontent.com/nguyenhoangkhai-data/E-commerce_Analysis/main/docs/images/banner.png" alt="Project banner"></div>
     <div class="modal-content">
       <h4>The question</h4>
       <p>Where does the store's traffic come from, how well does each source convert, and where do shoppers drop off before buying?</p>
@@ -823,7 +860,6 @@
       <p>Adventure Works Cycles | 2011 to 2014 | BigQuery</p>
       <button class="close" data-close aria-label="Close"><svg width="18" height="18"><use href="#i-close"/></svg></button>
     </div>
-    <div class="modal-img banner"><img loading="lazy" src="https://raw.githubusercontent.com/nguyenhoangkhai-data/Bicycle_Manufacturer_Analysis/main/docs/images/banner.png" alt="Project banner"></div>
     <div class="modal-content">
       <h4>The question</h4>
       <p>Which products and territories drive sales, do customers come back, and is production in line with demand?</p>
