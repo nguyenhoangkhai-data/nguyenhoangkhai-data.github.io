@@ -315,11 +315,17 @@
       .modal-head { padding: 24px 22px 18px; }
       .modal-head h3 { font-size: 26px; }
       .modal-content { padding: 22px 22px 28px; }
-      .nav a { padding: 16px 12px; }
-      .nav a::after { left: 12px; right: 12px; }
+      .nav ul { gap: 0; padding: 0 8px; }
+      .nav a { padding: 16px 9px; font-size: 14px; }
+      .nav a::after { left: 9px; right: 9px; }
       .portrait { width: 220px; }
       .facts { grid-template-columns: 1fr; }
       .facts li { white-space: normal; }
+    }
+    @media (max-width: 380px) {
+      .nav ul { padding: 0 4px; }
+      .nav a { padding: 16px 7px; font-size: 13px; }
+      .nav a::after { left: 7px; right: 7px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
